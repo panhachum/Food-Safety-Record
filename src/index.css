@@ -1,0 +1,203 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Global CSS Variables for easier theme management */
+:root {
+  /* Colors for primary actions (buttons, links) */
+  --color-primary: #646cff;
+  --color-primary-hover-dark: #535bf2;
+  --color-primary-hover-light: #747bff;
+  --color-button-text-on-primary: #ffffff;
+
+  /* Font settings */
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color-scheme: light dark;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* --- WINDOWS-STYLE BACKGROUND SETUP --- */
+
+/* 1. Set a background on the root HTML element.
+      This will be the "wallpaper" that our frosted glass window sits on top of. */
+html {
+  height: 100%;
+  background-color: #1a202c; /* Fallback for older browsers */
+  background-image: linear-gradient(135deg, #434a6a 0%, #2e3650 50%, #1a202c 100%);
+}
+
+/* 2. Style the BODY as the "window" pane.
+      We remove the old solid background and apply the acrylic/mica effect here. */
+body {
+  height: 100%;
+  margin: 0;
+  display: flex;
+  place-items: center; /* This will center the #root div or main content */
+  justify-content: center; /* This will center the #root div or main content */
+  min-width: 320px;
+  min-height: 100vh;
+  
+  /* Setting a base text color for the window's content */
+  color: #213547;
+}
+
+/* 3. Style your main content container (e.g., #root or a main div)
+      with the frosted glass effect. This is more flexible than applying it to `body`. */
+#root {
+  width: 90%;
+  max-width: 1200px;
+  padding: 2rem 3rem;
+  border-radius: 16px; /* Softer, modern corners */
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+
+  /* --- The Magic: Frosted Glass Effect --- */
+  
+  /* A. The base color tint with transparency */
+  background-color: rgba(255, 255, 255, 0.5); /* Light mode acrylic tint */
+  
+  /* B. The blur effect applied to whatever is BEHIND this element */
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  
+  /* C. (Optional) Add a subtle noise texture and light source for realism */
+  background-image: 
+    /* Light source from top left */
+    radial-gradient(circle at 10% 10%, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0) 40%),
+    /* Noise texture using an SVG */
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='1' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+}
+
+/* Dark mode adjustments for the window */
+@media (prefers-color-scheme: dark) {
+  body {
+    color: rgba(255, 255, 255, 0.87); /* Adjust text color for dark mode */
+  }
+  #root {
+    background-color: rgba(40, 40, 40, 0.5); /* Dark mode acrylic tint */
+  }
+}
+
+/* Link styles - consistent with primary color */
+a {
+  font-weight: 500;
+  color: var(--color-primary);
+  text-decoration: inherit;
+}
+a:hover {
+  color: var(--color-primary-hover-dark);
+}
+@media (prefers-color-scheme: light) {
+  a:hover {
+    color: var(--color-primary-hover-light);
+  }
+}
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+}
+
+/* --- /* --- UI COMPONENTS & BUTTON STYLES (Windows Inspired) --- */
+
+/* A container for laying out groups of buttons or other actions */
+.action-bar {
+  display: flex;
+  flex-wrap: wrap; /* Allows buttons to wrap on smaller screens */
+  align-items: center;
+  gap: 0.75rem; /* The key to spacing! This adds 12px between each item */
+  margin-bottom: 2rem; /* Adds space below the entire group */
+}
+
+/* Base button style - apply the .btn class to all buttons */
+.btn {
+  @apply select-none; /* Keep the existing Tailwind utility */
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px; /* Slightly less rounded for a more modern feel */
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 0.95em; /* A tiny bit smaller for a cleaner look */
+  font-weight: 500; /* Medium weight is often standard for UI buttons */
+  font-family: inherit;
+  cursor: pointer;
+  
+  /* Smoother, more specific transitions */
+  transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out,
+              border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out,
+              transform 0.2s ease-in-out;
+}
+
+/* Primary Action Buttons (e.g., "Log Now", "Restore", "Save") */
+.btn.btn-primary {
+  background-color: var(--color-primary);
+  color: var(--color-button-text-on-primary);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1), 0 1px 1px rgba(0, 0, 0, 0.06);
+}
+
+.btn.btn-primary:hover {
+  background-color: var(--color-primary-hover-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15), 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Secondary/Subtle Buttons (e.g., "Manager", "Backup", "Choose File") */
+.btn.btn-secondary {
+  /* Subtle background that works with the acrylic effect */
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: #fff; /* White text for dark mode */
+}
+@media (prefers-color-scheme: light) {
+  .btn.btn-secondary {
+    background-color: rgba(0, 0, 0, 0.05);
+    border-color: rgba(0, 0, 0, 0.1);
+    color: #213547; /* Dark text for light mode */
+  }
+}
+
+.btn.btn-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+@media (prefers-color-scheme: light) {
+  .btn.btn-secondary:hover {
+    background-color: rgba(0, 0, 0, 0.1);
+    border-color: rgba(0, 0, 0, 0.15);
+  }
+}
+
+/* Universal Focus Style for Accessibility */
+.btn:focus,
+.btn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+
+/* --- SPECIAL STYLING FOR FILE INPUT --- */
+
+/* Hide the ugly default input */
+.file-input {
+  display: none;
+}
+
+/* The label will act as our new, styled button */
+.file-input-label {
+  /* It inherits all the styles from .btn and .btn-secondary */
+  display: inline-flex;
+}
+
+/* A simple text element to show the selected file name */
+.file-name {
+  margin-left: 0.75rem;
+  font-size: 0.9em;
+  color: #a0aec0; /* A muted gray color */
+}
